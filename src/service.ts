@@ -17,7 +17,14 @@ export async function handleUpscale(
     return cacheFile;
   }
   const tempFile = `${TEMP_DIR}/${hash}.jpg`;
-  const response = await fetch(payload.baseUrl);
+  const response = await fetch(payload.baseUrl, {
+    headers: {
+      "User-Agent":
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36",
+      Referer: "https://pubtranxzyzz.store",
+      Accept: "*/*",
+    },
+  });
   if (!response.ok) {
     throw new Error("Failed to fetch image");
   }
@@ -186,6 +193,12 @@ async function handleUpscaleSingle(
     "jpg",
     "-m",
     modelname,
+    "-g",
+    "0",
+    "-t",
+    "200",
+    "-j",
+    "2:8:2",
   ];
   console.log(UPSCALER_EXE + " " + cmd.join(" "));
   const child = spawn(UPSCALER_EXE, cmd);
